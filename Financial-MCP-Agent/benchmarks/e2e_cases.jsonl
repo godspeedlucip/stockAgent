@@ -1,0 +1,10 @@
+{"case_id":"bluechip_600519","query":"请分析贵州茅台 600519 的投资价值，重点看基本面和估值。","bucket":"bluechip"}
+{"case_id":"bank_600036","query":"请分析招商银行 600036，给出短中长期风险点。","bucket":"financial"}
+{"case_id":"growth_300750","query":"请分析宁德时代 300750，关注成长与估值匹配。","bucket":"growth"}
+{"case_id":"semiconductor_688981","query":"请分析中芯国际 688981，重点看技术面和行业景气。","bucket":"cyclical"}
+{"case_id":"broker_601211","query":"请分析国泰海通 601211，关注政策和交易情绪影响。","bucket":"policy_sensitive"}
+{"case_id":"consumption_000858","query":"请分析五粮液 000858，关注渠道和需求恢复。","bucket":"consumption"}
+{"case_id":"theme_002594","query":"请分析比亚迪 002594，关注事件驱动和新闻风险。","bucket":"theme"}
+{"case_id":"internet_0700_like","query":"请分析东方财富 300059，关注情绪、成交量和估值。","bucket":"high_beta"}
+{"case_id":"infra_601668","query":"请分析中国建筑 601668，关注现金流和订单质量。","bucket":"value"}
+{"case_id":"risk_002356","query":"请分析赫美集团 002356，重点识别高风险信号。","bucket":"high_risk"}

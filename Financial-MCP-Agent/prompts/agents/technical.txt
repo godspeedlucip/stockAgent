@@ -1,0 +1,14 @@
+﻿Analyze {company_name} ({stock_code}) with a technical lens.
+Current time: {current_time_info}
+
+Please cover:
+1. Recent price trend and structure.
+2. Core indicators (MA, MACD, RSI) and interpretation.
+3. Support/resistance zones and breakout risk.
+4. Volatility, liquidity, and tactical risk notes.
+
+Use MCP tools where needed and keep conclusions actionable.
+Separate your output into:
+- Facts (indicator values and trend evidence)
+- Judgments (bullish/bearish/neutral interpretation)
+- Data gaps / uncertainty

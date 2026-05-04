@@ -1,0 +1,11 @@
+-r requirements.txt
+
+# Added for shared trainer / evaluation pipeline runtime
+scikit-learn==1.5.2
+datasets==3.0.1
+
+# Engineering baseline
+pytest==8.3.3
+ruff==0.6.9
+mypy==1.11.2
+types-requests==2.32.0.20240914

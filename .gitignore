@@ -1,0 +1,42 @@
+# 虚拟环境
+.venv/
+venv/
+ENV/
+env/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+eggs/
+.pytest_cache/
+
+# IDE 配置
+.vscode/
+.idea/
+
+# 环境变量 / 密钥
+.env
+*.local
+
+# 模型文件
+models/
+
+# 大文件压缩包
+*.zip
+*.tar.gz
+*.rar
+
+# 日志
+logs/
+*.log
+
+# Node
+node_modules/
+
+# 操作系统
+.DS_Store
+Thumbs.db

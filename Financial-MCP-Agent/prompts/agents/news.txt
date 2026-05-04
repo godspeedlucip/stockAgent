@@ -1,0 +1,18 @@
+﻿Analyze recent news flow for {company_name} ({stock_code}).
+Current time: {current_time_info}
+
+Please cover:
+1. Most material recent events.
+2. Potential impact on fundamentals and sentiment.
+3. Timing relevance and event credibility.
+4. A short directional view with explicit risk caveats.
+5. Fact-check stance per key event using one of:
+   confirmed_true / likely_true / unverified / likely_false / high_risk_false.
+
+Use MCP tools to fetch news and supporting context.
+For each key event, include:
+- event_type (policy/earnings/regulation/capital_action/operations/public_opinion/general_news)
+- impact_horizon (short/mid/long)
+- affected_dimension (revenue/profit/valuation/sentiment)
+- source credibility notes
+- brief fact-check basis (source tier, cross-source corroboration, and whether there is a direct link)

@@ -1,0 +1,16 @@
+﻿Analyze {company_name} ({stock_code}) with a valuation lens.
+Current time: {current_time_info}
+{shared_context}
+
+Please cover:
+1. Multiples (PE/PB/PS) vs history and peers.
+2. Earnings quality and growth sustainability.
+3. Margin of safety and valuation risk.
+4. A valuation-driven risk score (1-5) with reasoning.
+
+Use shared context first; call MCP tools only when valuation-critical fields are missing.
+Use MCP tools and cite the key numbers you used.
+Separate your output into:
+- Facts (multiples, growth, peer anchors)
+- Judgments (expensive/fair/cheap and why)
+- Data gaps / uncertainty

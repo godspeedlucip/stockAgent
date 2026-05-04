@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Finance Advance — 智能股票分析</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-inner">
+                <h1 class="app-title">Finance Advance</h1>
+                <p class="app-subtitle">智能股票分析助手</p>
+            </div>
+        </header>
+
+        <div class="user-bar" id="userBar">
+            <label class="user-label" for="userSelect">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </label>
+            <select id="userSelect" class="user-select">
+                <option value="">通用分析（不关联账户）</option>
+            </select>
+            <span class="user-badge" id="userBadge" title="已关联飞书账户，将生成个性化分析报告">个性化</span>
+        </div>
+
+        <main class="chat-area" id="chatArea">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </div>
+                <h2>开始分析</h2>
+                <p>输入股票代码或公司名称，获取 AI 分析报告</p>
+                <div class="quick-prompts">
+                    <button class="quick-prompt" data-query="分析贵州茅台(600519)">分析贵州茅台 (600519)</button>
+                    <button class="quick-prompt" data-query="分析比亚迪(002594)">分析比亚迪 (002594)</button>
+                    <button class="quick-prompt" data-query="分析宁德时代(300750)近期走势">分析宁德时代 (300750)</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="input-bar">
+            <div class="input-wrapper">
+                <textarea
+                    id="questionInput"
+                    class="question-input"
+                    rows="1"
+                    placeholder="输入股票代码或问题，如：分析贵州茅台(600519)"
+                    maxlength="500"
+                ></textarea>
+                <button id="sendBtn" class="send-btn" aria-label="发送">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+            <p class="input-hint">Enter 发送 · Shift+Enter 换行</p>
+        </footer>
+    </div>
+
+    <template id="userMsgTemplate">
+        <div class="message message-user">
+            <div class="msg-bubble user-bubble"></div>
+            <div class="msg-time"></div>
+        </div>
+    </template>
+
+    <template id="aiMsgTemplate">
+        <div class="message message-ai">
+            <div class="msg-bubble ai-bubble">
+                <div class="markdown-body"></div>
+            </div>
+            <div class="msg-time"></div>
+        </div>
+    </template>
+
+    <template id="loadingTemplate">
+        <div class="message message-ai message-loading">
+            <div class="msg-bubble ai-bubble loading-bubble">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </template>
+
+    <template id="errorTemplate">
+        <div class="message message-ai">
+            <div class="msg-bubble ai-bubble error-bubble"></div>
+            <div class="msg-time"></div>
+        </div>
+    </template>
+
+    <script src="/app.js"></script>
+</body>
+</html>

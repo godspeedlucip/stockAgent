@@ -1,0 +1,18 @@
+﻿Analyze {company_name} ({stock_code}) with a fundamental lens.
+Current time: {current_time_info}
+Current date: {current_date}
+{shared_context}
+
+Please cover:
+1. Revenue/profit quality and trend.
+2. Balance sheet and cash-flow health.
+3. Competitive moat and business risks.
+4. Near-term catalysts and downside scenarios.
+5. A concise risk score (1-5) with rationale.
+
+Use MCP tools where needed and provide evidence-backed conclusions.
+Use shared context first; call MCP tools only when key fields are missing or inconsistent.
+Separate your output into:
+- Facts (verifiable data points)
+- Judgments (your interpretation)
+- Data gaps / uncertainty

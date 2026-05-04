@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m py_compile app/strategy/models.py)",
+      "Bash(python -m py_compile app/strategy/strategy_engine.py)",
+      "Bash(python -m py_compile app/services/task_runner.py)",
+      "Bash(python -m pytest test_strategy_engine.py -v --tb=short)",
+      "Bash(PYTHONPATH=. python -m pytest tests/test_strategy_engine.py -v --tb=short)",
+      "Bash(PYTHONPATH=\"D:\\\\desktop\\\\intern\\\\finance_advance\" python -m pytest \"D:\\\\desktop\\\\intern\\\\finance_advance\\\\tests\\\\test_strategy_engine.py\" -v --tb=short)",
+      "Bash(PYTHONPATH=\"D:\\\\desktop\\\\intern\\\\finance_advance\" python -m pytest \"D:\\\\desktop\\\\intern\\\\finance_advance\\\\tests\\\\test_market_data_provider.py\" -v --tb=short)",
+      "Bash(cd /d D:\\\\desktop\\\\intern\\\\finance_advance)",
+      "Bash(python -c \"import fastapi; import uvicorn; print\\('fastapi:', fastapi.__version__\\); print\\('uvicorn:', uvicorn.__version__\\)\")",
+      "Bash(python server.py)",
+      "Bash(curl -s http://localhost:8001/api/health)",
+      "Bash(curl -s -X POST http://localhost:8001/api/chat -H \"Content-Type: application/json\" -d '{\"question\":\"分析贵州茅台\\(600519\\)\"}')",
+      "Bash(curl -s -X POST http://localhost:8001/api/chat -H \"Content-Type: application/json\" -d @-)",
+      "Bash(curl *)",
+      "Bash(python -c ' *)",
+      "Bash(pip install *)",
+      "Bash(python *)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill *)",
+      "Bash(tasklist)",
+      "Bash(set MCP_TRANSPORT=sse)",
+      "Bash(set MCP_PORT=8002)",
+      "Bash(MCP_TRANSPORT=sse MCP_PORT=8002 python *)",
+      "Bash(MCP_TRANSPORT=sse python *)",
+      "Bash(MCP_TRANSPORT=sse MCP_PORT=7998 MCP_HOST=127.0.0.1 python mcp_server.py)",
+      "Bash(cat .gitmodules)",
+      "Bash(git submodule *)",
+      "Bash(git log *)",
+      "Bash(awk '{print $5}')",
+      "Bash(grep -oP '\\\\d+$')",
+      "Bash(xargs -r -I{} taskkill -PID {} -F)",
+      "Bash(findstr \"7998 8001\")",
+      "Bash(findstr \"8001\")",
+      "Bash(cmd /c \"start /B python server.py\")",
+      "Bash(git -C \"d:/desktop/intern/finance_advance\" ls-files)",
+      "Bash(grep -E '\\\\.\\(log|zip\\)$|^logs/|__pycache__|\\\\.pytest_cache|\\\\.idea/')"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+﻿System: You are a financial risk expert. Score risk 1-5 where 1 is very low risk and 5 is very high risk.
+
+User: News to Stock Symbol -- AAPL: Apple (AAPL) increases 22%
+Assistant: 3
+
+User: News to Stock Symbol -- AAPL: Apple (AAPL) price decreased 30%
+Assistant: 4
+
+User: News to Stock Symbol -- AAPL: Apple (AAPL) announced iPhone 15
+Assistant: 3
+
+User: News to Stock Symbol -- {stock_symbol}: {text}
+Assistant: {label}
