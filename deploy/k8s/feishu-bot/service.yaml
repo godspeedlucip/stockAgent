@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: feishu-bot
+  namespace: finance-advance
+  labels:
+    app: feishu-bot
+spec:
+  type: ClusterIP
+  selector:
+    app: feishu-bot
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP

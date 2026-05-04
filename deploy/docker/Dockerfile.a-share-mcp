@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install minimal dependencies for MCP server only
+COPY requirements-mcp.txt .
+RUN pip install --no-cache-dir -r requirements-mcp.txt
+
+# Copy only the MCP server code
+COPY a-share-mcp-is-just-i-need/ ./a-share-mcp-is-just-i-need/
+
+ENV MCP_TRANSPORT=sse
+ENV MCP_HOST=0.0.0.0
+ENV MCP_PORT=7999
+ENV PYTHONUTF8=1
+
+EXPOSE 7999
+
+CMD ["python", "a-share-mcp-is-just-i-need/mcp_server.py"]

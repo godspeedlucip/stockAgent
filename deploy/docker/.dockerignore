@@ -1,0 +1,50 @@
+# ── Dockerignore for finance_advance ──────────────────────────────────
+# Python artifacts
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+*.egg-info
+
+# Environment & secrets
+**/.env
+**/.env.*
+
+# Node artifacts
+**/node_modules
+**/dist
+feishu/web/dist
+
+# Model weight files (large binaries)
+Financial-MCP-Agent/models/**/*.safetensors
+Financial-MCP-Agent/models/**/*.bin
+Financial-MCP-Agent/models/**/*.h5
+Financial-MCP-Agent/models/**/*.pth
+Financial-MCP-Agent/models/**/*.ckpt
+
+# Git & IDE
+**/.git
+.git
+**/.idea
+**/.vscode
+
+# Large archives & data
+Finance_advance.zip
+*.zip
+*.tar.gz
+
+# Logs & reports
+**/logs
+Financial-MCP-Agent/reports
+
+# Documentation & plans
+*.md
+!requirements-mcp.txt
+
+# Claude sessions
+.claude
+
+# Notebook checkpoints
+.ipynb_checkpoints

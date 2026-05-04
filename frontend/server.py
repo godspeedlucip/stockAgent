@@ -301,7 +301,9 @@ app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="static
 
 def main():
     import uvicorn
-    uvicorn.run("server:app", host="127.0.0.1", port=8001, reload=False)
+    host = os.getenv("UVICORN_HOST", "127.0.0.1")
+    port = int(os.getenv("UVICORN_PORT", "8001"))
+    uvicorn.run("server:app", host=host, port=port, reload=False)
 
 
 if __name__ == "__main__":

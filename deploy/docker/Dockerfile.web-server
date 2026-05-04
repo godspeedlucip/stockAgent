@@ -1,0 +1,21 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install CPU-only PyTorch first to avoid pulling CUDA variant (~2GB savings)
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+# Install project dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY . .
+
+ENV UVICORN_HOST=0.0.0.0
+ENV UVICORN_PORT=8001
+ENV FINANCIAL_AGENT_ROOT=/app/Financial-MCP-Agent
+
+EXPOSE 8001
+
+CMD ["python", "-c", "import uvicorn; uvicorn.run('frontend.server:app', host='0.0.0.0', port=8001)"]

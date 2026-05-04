@@ -57,8 +57,11 @@ def _to_int(raw: str, default: int) -> int:
 
 
 def load_settings() -> Settings:
-    project_root = Path(__file__).resolve().parents[1]
-    default_agent_root = str(project_root / "Financial-MCP-Agent")
+    try:
+        project_root = Path(__file__).resolve().parents[1]
+        default_agent_root = str(project_root / "Financial-MCP-Agent")
+    except Exception:
+        default_agent_root = "/app/Financial-MCP-Agent"
     return Settings(
         feishu_app_id=_env("FEISHU_APP_ID"),
         feishu_app_secret=_env("FEISHU_APP_SECRET"),

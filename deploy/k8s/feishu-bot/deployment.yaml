@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feishu-bot
+  namespace: finance-advance
+  labels:
+    app: feishu-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: feishu-bot
+  template:
+    metadata:
+      labels:
+        app: feishu-bot
+    spec:
+      containers:
+        - name: feishu-bot
+          image: ghcr.io/your-org/finance_advance/feishu-bot:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          envFrom:
+            - configMapRef:
+                name: finance-advance-config
+            - secretRef:
+                name: finance-advance-secret
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: 2000m
+              memory: 4Gi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5

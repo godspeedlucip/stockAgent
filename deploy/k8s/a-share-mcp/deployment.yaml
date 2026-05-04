@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a-share-mcp
+  namespace: finance-advance
+  labels:
+    app: a-share-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: a-share-mcp
+  template:
+    metadata:
+      labels:
+        app: a-share-mcp
+    spec:
+      containers:
+        - name: a-share-mcp
+          image: ghcr.io/your-org/finance_advance/a-share-mcp:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 7999
+              name: http
+          envFrom:
+            - configMapRef:
+                name: finance-advance-config
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+          startupProbe:
+            tcpSocket:
+              port: 7999
+            failureThreshold: 30
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 7999
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            tcpSocket:
+              port: 7999
+            initialDelaySeconds: 5
+            periodSeconds: 5

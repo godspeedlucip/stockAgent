@@ -1,0 +1,40 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: finance-advance-ingress
+  namespace: finance-advance
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: finance-advance.example.com  # TODO: replace with your domain
+      http:
+        paths:
+          - path: /feishu/events
+            pathType: Prefix
+            backend:
+              service:
+                name: feishu-bot
+                port:
+                  number: 8080
+          - path: /health
+            pathType: Exact
+            backend:
+              service:
+                name: feishu-bot
+                port:
+                  number: 8080
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-server
+                port:
+                  number: 8001
+  # TLS configuration — uncomment and configure for production
+  # tls:
+  #   - hosts:
+  #       - finance-advance.example.com
+  #     secretName: finance-advance-tls

@@ -1,0 +1,23 @@
+# ── Stage 1: Build React frontend ───────────────────────────────────
+FROM node:18-alpine AS builder
+
+WORKDIR /build
+COPY feishu/web/package.json feishu/web/package-lock.json ./
+RUN npm ci
+COPY feishu/web/ .
+RUN npm run build
+
+# ── Stage 2: Serve with FastAPI StaticFiles ─────────────────────────
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir fastapi==0.115.0 uvicorn==0.30.6
+
+COPY feishu/backend_api/ ./feishu/backend_api/
+COPY --from=builder /build/dist ./feishu/web/dist/
+
+# Mount built React files as static
+EXPOSE 8000
+
+CMD ["uvicorn", "feishu.backend_api.main:app", "--host", "0.0.0.0", "--port", "8000"]

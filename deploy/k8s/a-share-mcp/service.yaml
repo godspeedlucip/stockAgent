@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: a-share-mcp
+  namespace: finance-advance
+  labels:
+    app: a-share-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app: a-share-mcp
+  ports:
+    - name: http
+      port: 7999
+      targetPort: 7999
+      protocol: TCP

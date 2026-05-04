@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: finance-advance-config
+  namespace: finance-advance
+data:
+  # ── LLM / OpenAI-compatible API ──────────────────────────────────
+  OPENAI_COMPATIBLE_BASE_URL: "<your-llm-base-url>"
+  OPENAI_COMPATIBLE_MODEL: "<your-model-name>"
+  USE_LOCAL_MODEL: "api"
+
+  # ── Agent execution ──────────────────────────────────────────────
+  AGENT_EXECUTION_MODE: "baostock_parallel3"
+  REACT_RECURSION_LIMIT: "16"
+  FUNDAMENTAL_REACT_RECURSION_LIMIT: "12"
+  TECHNICAL_REACT_RECURSION_LIMIT: "10"
+  VALUE_REACT_RECURSION_LIMIT: "12"
+  NEWS_REACT_RECURSION_LIMIT: "6"
+  FUNDAMENTAL_REACT_RETRY_INCREMENT: "4"
+  TECHNICAL_REACT_RETRY_INCREMENT: "4"
+  VALUE_REACT_RETRY_INCREMENT: "4"
+  NEWS_REACT_RETRY_INCREMENT: "4"
+  BAOSTOCK_PARALLEL_LIMIT: "3"
+  BAOSTOCK_KEEP_SESSION: "true"
+  MCP_TOOL_CACHE_TTL_SECONDS: "600"
+
+  # ── MCP Server connection (for feishu-bot and web-server) ────────
+  MCP_SERVER_URL: "http://a-share-mcp:7999/sse"
+
+  # ── A-Share MCP server runtime ───────────────────────────────────
+  MCP_TRANSPORT: "sse"
+  MCP_HOST: "0.0.0.0"
+  MCP_PORT: "7999"
+
+  # ── Feishu Bot runtime ───────────────────────────────────────────
+  FINANCIAL_AGENT_ROOT: "/app/Financial-MCP-Agent"
+  DEFAULT_ANALYSIS_MODE: "hybrid"
+  FEISHU_BOT_RECEIVE_ID_TYPE: "chat_id"
+  FEISHU_ENABLE_SIGNATURE_CHECK: "0"
+  ENABLE_RULE_ENGINE: "false"
+  ENABLE_MARKET_SIGNAL: "false"
+  MARKET_DATA_PROVIDER: "stub"
+  MARKET_DATA_TIMEOUT_SEC: "5"
+  MARKET_DATA_CACHE_QUOTE_TTL_SEC: "30"
+  MARKET_DATA_CACHE_KLINE_TTL_SEC: "600"
+
+  # ── Feishu Bitable (table names — optional, auto-resolved) ───────
+  FEISHU_TABLE_USER_PROFILE: ""
+  FEISHU_TABLE_ACCOUNT_SNAPSHOT: ""
+  FEISHU_TABLE_HOLDINGS: ""
+  FEISHU_TABLE_ANALYSIS_TASKS: ""
+  FEISHU_TABLE_STRATEGY_ADVICE: ""
+
+  # ── LoRA scorer (disabled by default) ────────────────────────────
+  USE_LOCAL_LORA_SCORER: "false"

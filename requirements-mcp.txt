@@ -1,0 +1,5 @@
+mcp>=1.6.0
+baostock>=0.8.9
+pandas
+requests
+beautifulsoup4>=4.12.0
